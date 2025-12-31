@@ -1,0 +1,121 @@
+<div class="container redemptions">
+
+    <!-- Page header -->
+    <div class="page-head">
+      <div>
+        <h1>Redemptions</h1>
+        <p class="muted">
+          Redeem a reward for a customer by linking <b>customer</b> and <b>reward</b>. The system validates points.
+        </p>
+  
+        <div *ngIf="error" class="alert">{{ error }}</div>
+      </div>
+  
+      <div class="page-meta">
+        <div class="pill">
+          Total redemptions: <b>{{ redemptions.length }}</b>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Redeem form -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Create Redemption</h2>
+        <span class="badge">Transaction</span>
+      </div>
+  
+      <div class="form-grid redemptions-form">
+        <div class="field">
+          <label>Redemption ID</label>
+          <input [(ngModel)]="form.redemptionId" placeholder="e.g. redeem100" />
+        </div>
+  
+        <div class="field">
+          <label>Customer ID</label>
+          <input [(ngModel)]="form.customerId" placeholder="e.g. 5780" />
+        </div>
+  
+        <div class="field">
+          <label>Reward ID</label>
+          <input [(ngModel)]="form.rewardId" placeholder="e.g. r001" />
+        </div>
+  
+        <div class="field actions">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" (click)="create()">Redeem</button>
+        </div>
+      </div>
+  
+      <div class="muted" style="margin-top:10px; font-size:12px;">
+        Tip: If redemption fails, the backend may return a message (e.g., not enough points).
+      </div>
+    </div>
+  
+    <!-- List -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Redemption History</h2>
+        <span class="badge">{{ redemptions.length }} entries</span>
+      </div>
+  
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 170px;">Redemption ID</th>
+              <th style="width: 170px;">Customer</th>
+              <th style="width: 170px;">Reward</th>
+              <th>Status</th>
+              <th style="width: 170px; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr *ngFor="let r of redemptions">
+              <td class="mono strong">{{ r.redemptionId }}</td>
+  
+              <td>
+                <span class="chip">
+                  {{ getCustomerValue(r) }}
+                </span>
+              </td>
+  
+              <td>
+                <span class="chip">
+                  {{ getRewardValue(r) }}
+                </span>
+              </td>
+  
+              <td>
+                <span
+                  class="chip"
+                  [attr.data-tier]="getStatusTier(r)"
+                  style="text-transform: capitalize;"
+                >
+                  {{ getStatusValue(r) }}
+                </span>
+              </td>
+  
+              <td style="text-align:right;">
+                <button class="btn btn-small btn-danger" (click)="remove(r.redemptionId)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+  
+            <tr *ngIf="redemptions.length === 0">
+              <td colspan="5" class="empty">
+                No redemptions yet. Use the form above to redeem a reward.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+  </div>
+  
+  
+
+  

@@ -1,0 +1,171 @@
+<div class="container customers">
+
+    <!-- Page header -->
+    <div class="page-head">
+      <div>
+        <h1>Customers</h1>
+        <p class="muted">Create, search, filter, and manage customer profiles.</p>
+        <div *ngIf="error" class="alert">{{ error }}</div>
+      </div>
+  
+      <div class="page-meta">
+        <div class="pill">
+          Showing: <b>{{ filtered.length }}</b> / {{ customers.length }}
+        </div>
+      </div>
+    </div>
+  
+    <!-- Create card -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Create Customer</h2>
+        <span class="badge">New</span>
+      </div>
+  
+      <div class="form-grid">
+        <div class="field">
+          <label>Customer ID</label>
+          <input [(ngModel)]="newCustomer.customerId" placeholder="e.g. 5780" />
+        </div>
+  
+        <div class="field">
+          <label>Name</label>
+          <input [(ngModel)]="newCustomer.name" placeholder="e.g. Eva Karamanovska" />
+        </div>
+  
+        <div class="field">
+          <label>Email</label>
+          <input [(ngModel)]="newCustomer.email" placeholder="e.g. eva@gmail.com" />
+        </div>
+  
+        <div class="field">
+          <label>Tier</label>
+          <select [(ngModel)]="newCustomer.tier">
+            <option value="BRONZE">BRONZE</option>
+            <option value="SILVER">SILVER</option>
+            <option value="GOLD">GOLD</option>
+            <option value="PLATINUM">PLATINUM</option>
+            <option value="UNSET">UNSET</option>
+          </select>
+        </div>
+  
+        <div class="field">
+          <label>Points</label>
+          <input type="number" [(ngModel)]="newCustomer.pointsBalance" placeholder="0" />
+        </div>
+  
+        <div class="field actions">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" (click)="create()">Create</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Filters card -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Filters</h2>
+        <span class="badge">Search</span>
+      </div>
+  
+      <div class="filter-grid">
+        <div class="field">
+          <label>Search</label>
+          <input
+            [(ngModel)]="q"
+            (ngModelChange)="applyFilters()"
+            placeholder="Search by id, name, email…"
+          />
+        </div>
+  
+        <div class="field">
+          <label>Tier</label>
+          <select [(ngModel)]="tier" (ngModelChange)="applyFilters()">
+            <option value="ALL">All tiers</option>
+            <option value="BRONZE">BRONZE</option>
+            <option value="SILVER">SILVER</option>
+            <option value="GOLD">GOLD</option>
+            <option value="PLATINUM">PLATINUM</option>
+            <option value="UNSET">UNSET</option>
+          </select>
+        </div>
+  
+        <div class="field">
+          <label>Min points</label>
+          <input
+            type="number"
+            [(ngModel)]="minPoints"
+            (ngModelChange)="applyFilters()"
+            placeholder="0"
+          />
+        </div>
+  
+        <div class="field">
+          <label>Sort</label>
+          <select [(ngModel)]="sort" (ngModelChange)="applyFilters()">
+            <option value="POINTS_DESC">Points ↓</option>
+            <option value="POINTS_ASC">Points ↑</option>
+            <option value="NAME_ASC">Name A→Z</option>
+          </select>
+        </div>
+  
+        <div class="field actions">
+          <label>&nbsp;</label>
+          <button class="btn btn-ghost" (click)="clearFilters()">Clear</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Table card -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Customer List</h2>
+        <span class="badge">{{ filtered.length }} results</span>
+      </div>
+  
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 140px;">ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th style="width: 140px;">Tier</th>
+              <th style="width: 140px; text-align:right;">Points</th>
+              <th style="width: 180px; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr *ngFor="let c of filtered">
+              <td class="mono">{{ c.customerId }}</td>
+              <td class="strong">
+                <a [routerLink]="['/customers', c.customerId]" class="link">
+                  {{ c.name || '(no name)' }}
+                </a>
+              </td>
+              <td class="muted">{{ c.email || '-' }}</td>
+              <td>
+                <span class="chip" [attr.data-tier]="(c.tier || 'UNSET').toUpperCase()">
+                  {{ (c.tier || 'UNSET').toUpperCase() }}
+                </span>
+              </td>
+              <td style="text-align:right;" class="mono">{{ c.pointsBalance ?? 0 }}</td>
+              <td style="text-align:right;">
+                <a class="btn btn-small" [routerLink]="['/customers', c.customerId]">Details</a>
+                <button class="btn btn-small btn-danger" (click)="remove(c.customerId)">Delete</button>
+              </td>
+            </tr>
+  
+            <tr *ngIf="filtered.length === 0">
+              <td colspan="6" class="empty">
+                No customers match your filters.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+    </div>
+  </div>
+  

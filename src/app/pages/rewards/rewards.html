@@ -1,0 +1,105 @@
+<div class="container rewards">
+
+    <!-- Page header -->
+    <div class="page-head">
+      <div>
+        <h1>Rewards</h1>
+        <p class="muted">Create and manage your reward catalog customers can redeem with points.</p>
+        <div *ngIf="error" class="alert">{{ error }}</div>
+      </div>
+  
+      <div class="page-meta">
+        <div class="pill">
+          Total rewards: <b>{{ rewards.length }}</b>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Create Reward -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Create Reward</h2>
+        <span class="badge">Catalog</span>
+      </div>
+  
+      <div class="form-grid rewards-form">
+        <div class="field">
+          <label>Reward ID</label>
+          <input [(ngModel)]="newReward.rewardId" placeholder="e.g. r001" />
+        </div>
+  
+        <div class="field">
+          <label>Name</label>
+          <input [(ngModel)]="newReward.name" placeholder="e.g. 10% Discount" />
+        </div>
+  
+        <div class="field">
+          <label>Description</label>
+          <input [(ngModel)]="newReward.description" placeholder="e.g. 10% off next purchase" />
+        </div>
+  
+        <div class="field">
+          <label>Points Required</label>
+          <input type="number" [(ngModel)]="newReward.pointsRequired" placeholder="0" />
+        </div>
+  
+        <div class="field actions">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" (click)="create()">Create</button>
+        </div>
+      </div>
+  
+      <div class="muted" style="margin-top:10px; font-size:12px;">
+        Tip: keep reward IDs consistent (r001, r002…) to make the catalog easy to manage.
+      </div>
+    </div>
+  
+    <!-- Rewards list -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Reward List</h2>
+        <span class="badge">{{ rewards.length }} items</span>
+      </div>
+  
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 140px;">Reward ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th style="width: 160px; text-align:right;">Points</th>
+              <th style="width: 160px; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr *ngFor="let r of rewards">
+              <td class="mono">{{ r.rewardId }}</td>
+              <td class="strong">{{ r.name }}</td>
+              <td class="muted">{{ r.description || '-' }}</td>
+  
+              <td style="text-align:right;">
+                <span class="chip" data-tier="PLATINUM">
+                  {{ r.pointsRequired ?? 0 }} pts
+                </span>
+              </td>
+  
+              <td style="text-align:right;">
+                <button class="btn btn-small btn-danger" (click)="remove(r.rewardId)">Delete</button>
+              </td>
+            </tr>
+  
+            <tr *ngIf="rewards.length === 0">
+              <td colspan="5" class="empty">
+                No rewards yet. Create your first reward above.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+  </div>
+  
+  

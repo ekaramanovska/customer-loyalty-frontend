@@ -1,0 +1,111 @@
+<div class="container dash">
+
+    <div class="dash-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="muted">Program performance overview and quick insights.</p>
+  
+        <div *ngIf="error" class="error">{{ error }}</div>
+      </div>
+  
+      <div class="dash-actions">
+        <button class="btn btn-ghost" type="button" (click)="load()">↻ Refresh</button>
+        <a class="btn btn-primary" routerLink="/customers">Manage Customers</a>
+      </div>
+    </div>
+  
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      <div class="kpi card">
+        <div class="kpi-label">Total Customers</div>
+        <div class="kpi-value">{{ customerCount }}</div>
+        <div class="kpi-foot">Active profiles in the system</div>
+      </div>
+  
+      <div class="kpi card">
+        <div class="kpi-label">Total Rewards</div>
+        <div class="kpi-value">{{ rewardCount }}</div>
+        <div class="kpi-foot">Available reward catalog</div>
+      </div>
+  
+      <div class="kpi card">
+        <div class="kpi-label">Total Redemptions</div>
+        <div class="kpi-value">{{ redemptionCount }}</div>
+        <div class="kpi-foot">Recorded redemptions</div>
+      </div>
+  
+      <div class="kpi card">
+        <div class="kpi-label">Points Issued (EARN)</div>
+        <div class="kpi-value">{{ totalPointsIssued }}</div>
+        <div class="kpi-foot">Total points granted across customers</div>
+      </div>
+    </div>
+  
+    <!-- 2-column section -->
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Top Customer</h2>
+          <span class="badge">Highest balance</span>
+        </div>
+  
+        <div class="top-row">
+          <div class="avatar">{{ (topCustomerName || 'T').slice(0,1) }}</div>
+          <div>
+            <div class="top-name">{{ topCustomerName }}</div>
+            <div class="top-meta muted">Highest points balance</div>
+          </div>
+        </div>
+  
+        <div class="top-stats">
+          <div class="mini">
+            <div class="mini-label">Points</div>
+            <div class="mini-value">{{ topCustomerPoints }}</div>
+          </div>
+          <div class="mini">
+            <div class="mini-label">Note</div>
+            <div class="mini-value">Top Member</div>
+          </div>
+        </div>
+  
+        <hr />
+  
+        <p class="muted" style="margin:0;">
+          Tip: Use <b>Customers</b> to review details, update tier, and analyze engagement.
+        </p>
+      </div>
+  
+      <div class="card">
+        <div class="card-head">
+          <h2>Customer Tier Distribution</h2>
+          <span class="badge">Pie</span>
+        </div>
+  
+        <div class="chart-wrap">
+          <canvas id="tierPieChart"></canvas>
+        </div>
+  
+        <p class="muted" style="margin:10px 0 0; font-size:12px;">
+          Breakdown of customers by loyalty tier.
+        </p>
+      </div>
+    </div>
+  
+    <!-- Chart card -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Points per Customer</h2>
+        <span class="badge">Bar</span>
+      </div>
+  
+      <div class="chart-wrap">
+        <canvas id="pointsBarChart"></canvas>
+      </div>
+  
+      <p class="muted" style="margin:10px 0 0; font-size:12px;">
+        Compare current points balance across customers.
+      </p>
+    </div>
+  
+  </div>
+  

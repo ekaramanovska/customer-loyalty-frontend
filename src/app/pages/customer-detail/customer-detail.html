@@ -1,0 +1,39 @@
+<h2>Customer Detail</h2>
+
+<div *ngIf="error" style="color:red; margin:10px 0;">{{ error }}</div>
+
+<div *ngIf="customer">
+  <p><b>ID:</b> {{ customer.customerId }}</p>
+  <p><b>Name:</b> {{ customer.name }}</p>
+  <p><b>Email:</b> {{ customer.email }}</p>
+  <p><b>Tier:</b> {{ customer.tier }}</p>
+  <p><b>Points Balance:</b> {{ customer.pointsBalance ?? 0 }}</p>
+
+  <hr />
+
+  <h3>Update Tier</h3>
+  <form (ngSubmit)="updateTier()" style="display:flex; gap:8px; align-items:center;">
+    <input [(ngModel)]="newTier" name="tier" placeholder="BRONZE/SILVER/GOLD" />
+    <button type="submit">Update Tier</button>
+  </form>
+
+  <hr />
+
+  <h3>Award Points</h3>
+  <form (ngSubmit)="awardPoints()" style="display:grid; gap:8px; max-width:420px;">
+    <input [(ngModel)]="tx.transactionId" name="transactionId" placeholder="transactionId" required />
+    <input [(ngModel)]="tx.points" name="points" type="number" placeholder="points (e.g. 50)" />
+    <input [(ngModel)]="tx.type" name="type" placeholder="type (EARN/SPEND)" />
+    <input [(ngModel)]="tx.description" name="description" placeholder="description" />
+    <button type="submit">Award</button>
+  </form>
+
+  <hr />
+
+  <h3>Points History</h3>
+  <ul>
+    <li *ngFor="let h of history">
+      <b>{{ h.transactionId }}</b> — {{ h.points }} — {{ h.type }} — {{ h.description }}
+    </li>
+  </ul>
+</div>
